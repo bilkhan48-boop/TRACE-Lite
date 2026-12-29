@@ -1,0 +1,405 @@
+#bank {
+  max-width: 1120px;
+  margin: auto;
+  padding: 28px 0 8px;
+}
+.bnintro,
+.bnline,
+.bnbar,
+.bnbuttons,
+.bnline strong,
+.bnnotice strong,
+.bnfact,
+.bnamount span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bnintro,
+.bnline {
+  justify-content: space-between;
+}
+.bnintro {
+  margin-bottom: 20px;
+}
+.bnintro h1 {
+  margin: 0 0 4px;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.04em;
+}
+.bnintro p,
+.bnrules p,
+.bnimport p {
+  color: var(--sub);
+  margin: 4px 0;
+  font-size: 13px;
+}
+.bnbar {
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.bnbar button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-height: 42px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.bnbar button b {
+  font-size: 11px;
+  padding-right: 6px;
+  color: var(--sub);
+}
+.bnbar button[aria-pressed="true"] {
+  background: var(--pale);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.bnbar button[aria-pressed="true"] b {
+  color: inherit;
+}
+.bnbar button:hover {
+  border-color: var(--blue);
+}
+.bnedit {
+  margin-left: auto;
+  color: var(--blue);
+}
+.bngrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+  gap: 20px;
+}
+.bnclient,
+.bnanalysis {
+  border-radius: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(18px, 2.2vw, 30px);
+  display: flex;
+  flex-direction: column;
+}
+.bnclient {
+  color: #f7fbff;
+  background:
+    radial-gradient(ellipse at 96% 0%, #2758c8 0%, transparent 60%),
+    linear-gradient(135deg, #173263, #0c1d3b 75%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.bnclient:before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 1px solid #ffffff1a;
+  box-shadow:
+    0 0 0 33px #ffffff07,
+    0 0 0 69px #ffffff06,
+    0 0 0 108px #ffffff07;
+  right: -230px;
+  top: -90px;
+  z-index: -1;
+}
+.bnclient .bnline strong {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+.bnclient .bnline span {
+  color: #e4efff;
+  border: 1px solid #ffffff50;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 24px;
+  padding: 4px 9px;
+}
+.bnamount {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  padding: 32px 0;
+}
+.bnamount small,
+.bnamount span {
+  font-size: 13px;
+  color: #d3e2ff;
+}
+.bnamount b {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.28;
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+.bnnotice {
+  background: #fff;
+  border-radius: 15px;
+  padding: 19px;
+  color: #12203a;
+}
+.bnnotice strong {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.bnnotice.review strong svg {
+  color: #c43a27;
+}
+.bnnotice p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #435572;
+  margin: 9px 0 15px;
+}
+.bnclient .bnnotice .btn {
+  background: #214ed5;
+  color: white;
+  border: 0;
+  width: 100%;
+  font-size: 13px;
+  margin: 0;
+  white-space: normal;
+  height: auto;
+  min-height: 41px;
+  padding: 10px;
+}
+.bnclient .bnnotice .btn:hover {
+  background: #143cae;
+}
+.bnclient > small {
+  font-size: 11px;
+  color: #cbdafa;
+  text-align: center;
+  margin-top: 17px;
+}
+.bnanalysis .bnline strong {
+  color: var(--soft);
+  font-size: 13px;
+}
+.bnanalysis h2 {
+  font-size: clamp(20px, 2vw, 25px);
+  margin: 12px 0 3px;
+  letter-spacing: -0.035em;
+  color: var(--green);
+}
+.bnanalysis .review {
+  color: var(--red);
+}
+.bnanalysis .confirm {
+  color: var(--blue);
+}
+.bnanalysis small,
+#bnform small {
+  color: var(--sub);
+  font-size: 12px;
+  display: block;
+  line-height: 1.5;
+}
+.bnfacts {
+  margin: 18px 0 8px;
+}
+.bnfact {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  gap: 13px;
+}
+.bnfact b {
+  font-weight: 640;
+  font-size: 14px;
+}
+.bnfact i {
+  min-width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--sub);
+}
+.bnfact.attention i {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 9%, var(--paper));
+}
+.bnbuttons {
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.bnbuttons .btn {
+  justify-content: center;
+  flex: 1;
+  font-size: 13px;
+}
+.bnrules {
+  margin-top: 18px;
+  padding: 15px 21px;
+}
+.bnrules summary,
+.bnimport summary {
+  cursor: pointer;
+  font-weight: 620;
+}
+.bnrules p,
+.bnimport p {
+  margin-top: 12px;
+  line-height: 1.65;
+}
+#bnform label {
+  display: grid;
+  gap: 5px;
+  font-weight: 570;
+  font-size: 13px;
+  min-width: 0;
+}
+#bnform {
+  display: grid;
+  gap: 14px;
+}
+#bnform input,
+#bnform select,
+#bnfile {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--tint);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 14px;
+}
+#bnform .bnregion {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: -9px;
+}
+.bnfields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#bnerr,
+#bncsvError {
+  margin: 0;
+  color: var(--red);
+  font-size: 13px;
+}
+.bnimport {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.bnimport .link {
+  margin: 8px 0;
+}
+@media (max-width: 1420px) {
+  .navline nav {
+    gap: 14px;
+  }
+  .navline {
+    gap: 20px;
+  }
+  .navline .navitem {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1250px) {
+  .navline .navitem svg {
+    display: none;
+  }
+  .navline nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 1000px) {
+  .navline {
+    gap: 0;
+  }
+  .bnbar {
+    gap: 6px;
+  }
+  .bnbar button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .bngrid {
+    gap: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .bngrid {
+    grid-template-columns: 1fr;
+  }
+  .bnbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .bnedit {
+    margin: 0;
+    justify-content: center;
+  }
+  .bnbar button {
+    height: auto;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  .bnintro p {
+    font-size: 12px;
+  }
+  #bank {
+    padding: 17px 0;
+  }
+  .bnclient .bnamount {
+    padding: 19px 0;
+  }
+  .bnclient .bnnotice {
+    padding: 13px;
+  }
+  .bnclient > small {
+    margin-top: 10px;
+  }
+  .bnbuttons .btn {
+    padding: 8px;
+    white-space: normal;
+    height: auto;
+  }
+  .bnanalysis,
+  .bnclient {
+    border-radius: 15px;
+  }
+  .bnbar button:only-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 480px) {
+  .navline nav[aria-label] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 74px;
+    gap: 0 5px;
+  }
+  .navline nav[aria-label] .navitem {
+    justify-content: center;
+    min-width: 0;
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 630px) {
+  .navline nav {
+    gap: 14px;
+  }
+  .navline .navitem {
+    font-size: 12px;
+  }
+  .bnfields {
+    gap: 7px;
+  }
+  .bnbar button b {
+    display: none;
+  }
+}
