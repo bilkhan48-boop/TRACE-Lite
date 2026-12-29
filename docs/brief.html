@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<!-- Для обновления PDF отредактируйте текст, затем распечатайте с фоном в формате A4 без полей и без колонтитулов. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACE Lite — расследование подозрительных переводов</title>
+<style>
+/* TRACE Lite · A4, 5 страниц. Печать без колонтитулов браузера, с фоном. */
+:root{--ink:#10243f;--sub:#435a77;--light:#73869f;--blue:#2559db;--lblue:#eff5ff;--red:#c43f4a;--gold:#a16006;--green:#087d63;--rule:#d8e2ef}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.44 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;background:#eef2f8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+.paper{width:210mm;height:296.85mm;padding:42px 52px 34px;position:relative;display:flex;flex-direction:column;break-after:page;background:#fff;margin:auto}
+.paper:last-child{break-after:auto}
+@media screen{.paper{margin:24px auto;box-shadow:0 5px 20px #10243f16}}
+header,footer,.brand,.spread,.key,.title,.flowhead,.legend,.stats,.scale{display:flex;align-items:center}
+header,footer,.spread,.flowhead,.legend,.title{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:17px;margin-bottom:31px}
+header .brand{font-size:22px;line-height:1;font-weight:760;letter-spacing:-.8px}
+header .brand i{font-weight:550;font-style:normal;color:var(--blue);letter-spacing:-.6px}
+header svg{width:31px;height:31px;margin-right:10px}
+.smallcaps,header span:last-child,.eyebrow{font-size:12px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase}
+header span:last-child{font-size:11px;color:var(--sub)}
+footer{position:absolute;left:52px;right:52px;bottom:33px;color:var(--sub);font-size:12px;border-top:1px solid var(--rule);padding-top:12px}
+footer span:last-child{font:700 14px Consolas,monospace;color:var(--blue)}
+footer span:last-child i{color:#6e809a;font-style:normal;font-weight:400}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong,b{font-weight:650}
+h1{font-size:40px;letter-spacing:-1.55px;line-height:1.1;margin:8px 0 15px}
+h2{font-size:22px;letter-spacing:-.52px;line-height:1.18;margin:0 0 10px}
+h3{font-size:17px;line-height:1.23;letter-spacing:-.2px;margin:0 0 5px}
+p{color:var(--sub)}
+p strong{color:var(--ink)}
+.lead{font-size:17px;line-height:1.45;max-width:680px}
+.eyebrow,.blue{color:var(--blue)}
+.red{color:var(--red)}
+code,.mono{font:15px Consolas,'Courier New',monospace;color:var(--ink);font-weight:600}
+.note{background:var(--lblue);padding:17px 20px;border-left:3px solid var(--blue);font-size:15px;color:var(--ink)}
+.note h3{color:var(--blue)}
+.note p{color:var(--ink)}
+.stats{align-items:stretch;margin:26px 0 30px;gap:0}
+.stats div{border-left:1px solid var(--rule);padding:2px 24px}
+.stats div:first-child{padding-left:0;border:0}
+.stats div:last-child{padding-right:0}
+.stats b{display:block;font-size:30px;white-space:nowrap;line-height:1.25;letter-spacing:-.85px}
+.stats span{color:var(--sub);font-size:14px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.grid2 p{font-size:15px}
+.panel{background:#10284b;border-radius:13px;color:white;padding:23px 26px;margin-bottom:25px}
+.panel p{color:#dae6fc}
+.panel h2{margin-bottom:0}
+.panel .eyebrow{font-size:11px;color:#afc8ff}
+.panel .scale{height:14px;border-radius:3px;overflow:hidden;margin:20px 0 13px}
+.scale span{height:100%}
+.scale span+span{border-left:3px solid #10284b}
+.legend{font-size:14px;color:#e7efff}
+.legend b{color:white;font-size:17px}
+.legend i{display:inline-block;border-radius:10px;width:9px;height:9px;margin-right:6px}
+.footnote{font-size:14px;line-height:1.45;color:var(--sub)}
+.rowtext{display:grid;grid-template-columns:35px 1fr;gap:12px;align-items:start;margin:15px 0}
+.rowtext p{font-size:15px}
+.rowtext i{font:600 14px Consolas,monospace;color:var(--blue);border:1px solid #c8d9fc;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.34;width:100%;color:var(--sub)}
+td,th{padding:10px 11px;vertical-align:top;text-align:left;border-bottom:1px solid var(--rule)}
+th{font-size:12px;font-weight:600;background:#f1f5fb;letter-spacing:.15px}
+td:first-child{font-weight:620;color:var(--ink)}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+td:last-child{color:var(--blue);font-weight:650}
+.rules table{margin-top:18px}
+.rules td:first-child{width:171px}
+.rules td{padding:10px 11px}
+.rules .grid2{margin:22px 0}
+.rulebar{display:flex;gap:12px;margin:16px 0 4px}
+.rulebar div{padding:10px 0;border-top:4px solid;flex:1;font-size:15px;font-weight:550}
+.rulebar b{margin-right:8px}
+.rulebar .low{border-color:#16a379;color:var(--green)}
+.rulebar .mid{border-color:#dd9124;color:var(--gold)}
+.rulebar .high{border-color:#e64c4c;color:var(--red)}
+.figure{border:1px solid var(--rule);border-radius:12px;padding:15px 15px 10px;margin-top:25px;background:radial-gradient(#d8e2f077 .8px,transparent .85px) 0 0/17px 17px,#fbfdff}
+.figure svg{display:block;width:100%;overflow:visible}
+.figure .flowhead{margin:0 5px 10px;background:#fbfdff;font-size:14px}
+.figure .flowhead span{color:var(--sub);font-size:13px}
+.figure text{font:600 13px 'Segoe UI',sans-serif;fill:var(--ink);text-anchor:middle}
+.figure text.mono{font:600 14px Consolas,monospace}
+.figure text.label{fill:var(--sub);font:13px Consolas,monospace}
+.figure text.white{fill:white}
+.figure path:not(.head){fill:none;stroke:#4270d8;stroke-width:1.9}
+.figure rect{fill:white;stroke:#9eb7e5;stroke-width:1.4}
+.figure .chief{fill:var(--blue);stroke:var(--blue)}
+.figure .focus{fill:#0d826d;stroke:#0d826d}
+.figure circle{fill:var(--blue)}
+.chainblock{margin:25px 0 20px}
+.chainrow{display:grid;grid-template-columns:102px 28px 1fr 146px;align-items:center;position:relative;min-height:72px;padding:4px 0}
+.chainrow+.chainrow{border-top:1px solid #e1e9f3}
+.chainrow>div:nth-child(3){padding-left:15px}
+.chainrow>div:nth-child(3) b{font:600 17px Consolas,monospace}
+.chainrow>div:last-child{text-align:right}
+.chainrow small{display:block;color:var(--sub);font-size:14px}
+.chainrow mark{display:grid;place-items:center;border-radius:100%;width:28px;height:28px;position:relative;background:var(--blue);color:#fff;font-weight:600;font-size:14px;z-index:2}
+.chainrow:not(:last-child):after{position:absolute;content:'';background:#aac4ff;left:115px;width:2px;top:50%;height:100%}
+.chainrow:last-child mark{background:var(--green)}
+.chainrow .money{font-size:18px}
+.checklist .rowtext{margin:13px 0}
+.checklist .grid2{margin:10px 0 18px;gap:20px}
+.checklist h2{margin-top:19px}
+.checklist .note p{font-size:14.5px}
+.checklist code{color:#203e78}
+.checklist .grid2 h3{font-size:16px}
+.checklist .grid2 p{font-size:14.8px}
+hr{margin:21px 0 0;border:0;border-bottom:1px solid var(--rule)}
+
+code{white-space:nowrap}
+.front .stats{justify-content:space-between}
+.front .rowtext{margin:10px 0}
+.front .note{font-size:14.5px;padding:14px 18px}
+.rules table{margin-top:8px;font-size:14.3px}
+.rules td{padding:6px 10px}
+.rules .grid2{margin:16px 0}
+.rules .grid2 p{font-size:14.5px}
+.rules .note{font-size:14.5px;padding:12px 17px}
+.rules .footnote{font-size:13px}
+.rules th{padding:8px 10px}
+.checklist .team{grid-template-columns:185px 1fr;gap:24px}
+.checklist .team>div{border-top:2px solid #b9ccf0;padding-top:10px}
+
+header span:last-child{text-transform:none;letter-spacing:.8px;font-size:12px}
+.rules td:first-child{width:155px}
+.rules td:nth-child(3){white-space:nowrap;text-align:right;color:var(--red);font-weight:600}
+.rules th:nth-child(3){text-align:right}
+.rules td,.rules th{padding:6.5px 8px}
+
+.rules td,.rules th{padding:5.5px 8px}
+.rules td:first-child{width:144px}
+
+</style>
+</head>
+<body>
+<main>
+<section class="paper front">
+<header><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#265afd"/><g fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="m10 27 9-15 11 8-11 8"/><circle cx="10" cy="27" r="3" fill="#265afd"/><circle cx="19" cy="12" r="3" fill="#265afd"/><circle cx="30" cy="20" r="3" fill="#265afd"/></g><circle cx="19" cy="28" r="2.2" fill="white"/></svg>TRACE&nbsp;<i>Lite</i></span><span>traficca &nbsp; / &nbsp; Результаты</span></header>
+<div class="eyebrow">Анализ переводов · Ноябрь 2026</div>
+<h1>Какие переводы стоит проверить?</h1>
+<p class="lead">В демо за 47 минут платёж на 900 000 ₸ разделили между тремя счетами и собрали 846 900 ₸ у одного получателя. TRACE Lite показывает, что было известно до оплаты и как затем проверить все семь операций по выписке.</p>
+<div class="stats">
+  <div><b>1 000</b><span>операций в CSV</span></div>
+  <div><b>205</b><span>уникальных счетов</span></div>
+  <div><b>52 570 190 ₸</b><span>сумма всех переводов</span></div>
+</div>
+<div class="panel">
+  <div class="spread"><h2>Приоритет проверки</h2><div class="eyebrow">Риск операций</div></div>
+  <div class="scale"><span style="width:87.8%;background:#41ceb0"></span><span style="width:1.6%;background:#ffc165"></span><span style="width:10.6%;background:#ff747b"></span></div>
+  <div class="legend">
+    <span><i style="background:#41ceb0"></i>Низкий &nbsp;<b>878</b></span>
+    <span><i style="background:#ffc165"></i>Средний &nbsp;<b>16</b></span>
+    <span><i style="background:#ff747b"></i>Высокий &nbsp;<b>106</b></span>
+  </div>
+</div>
+<h2>От сигнала к решению</h2>
+<div class="rowtext"><i>01</i><div><h3>Открыть очередь операций</h3>
+<p>Система проверяет CSV, рассчитывает риск и ставит в начало списка операции с высоким баллом. Для каждой показаны сумма, участники и причины оценки.</p></div></div>
+<div class="rowtext"><i>02</i><div><h3>Пройти по следу денег</h3>
+<p>Граф показывает соседей на один или два шага. В демо нашлись 5 цепочек посредников и 2 замкнутых маршрута. Их можно просмотреть по шагам.</p></div></div>
+<div class="rowtext"><i>03</i><div><h3>Сохранить основания для проверки</h3>
+<p>В графе высокого риска 10 групп. Откройте счёт, добавьте к делу переводы и заметки. Выгрузите досье с графом в PDF или операции в CSV.</p></div></div>
+<div class="note" style="margin-top:10px"><h3>Что означает результат</h3>
+<p>Высокий риск у 72 счетов и 106 из 1 000 операций. Разметка жюри скрыта. Отдельно сравниваем правила с Isolation Forest на 8 признаках. Модель не меняет баллы.</p>
+<p style="margin-top:6px">На <strong>отдельной выборке из 52 вымышленных операций с ручной разметкой</strong> точность и полнота — по 90,91% (TP = 30, FP = 3, FN = 3, TN = 16). Эти цифры относятся только к ней.</p></div>
+<footer><span>TRACE Lite &nbsp; · &nbsp; Учебный прототип &nbsp; · &nbsp; Все операции вымышлены</span><span>01 <i>/ 05</i></span></footer>
+</section>
+
+<section class="paper rules">
+<header><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#265afd"/><g fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="m10 27 9-15 11 8-11 8"/><circle cx="10" cy="27" r="3" fill="#265afd"/><circle cx="19" cy="12" r="3" fill="#265afd"/><circle cx="30" cy="20" r="3" fill="#265afd"/></g><circle cx="19" cy="28" r="2.2" fill="white"/></svg>TRACE&nbsp;<i>Lite</i></span><span>traficca &nbsp; / &nbsp; Аналитика</span></header>
+<div class="eyebrow">Методика · Объяснимые правила</div>
+<h1>Из чего складывается риск</h1>
+<p class="lead">Проверяем сразу весь файл. Учитываем самый сильный сценарий с поправкой на массовые выплаты. Чем выше балл, тем раньше стоит проверить перевод.</p>
+<div class="rulebar"><div class="low"><b>0–39</b> низкий</div><div class="mid"><b>40–69</b> средний</div><div class="high"><b>70–100</b> высокий</div></div>
+<table>
+  <thead><tr><th>Сценарий</th><th>Условие срабатывания</th><th>Балл</th><th>Операций</th></tr></thead>
+  <tbody>
+  <tr><td>Разделение и сбор</td><td>За 2 часа не менее трёх ветвей сошлись на одном счёте. Дошло 85–105% поступления.</td><td>98 / 99</td><td>7</td></tr>
+<tr><td>Цепочка</td><td>3–8 переводов от 10 000 ₸ за 6 часов. За час каждый передаёт 85–102% поступления.</td><td>92 / 96</td><td>22</td></tr>
+<tr><td>Замкнутый путь</td><td>За 3–5 шагов и не более 6 часов к отправителю вернулось 85–105% исходной суммы.</td><td>95</td><td>7</td></tr>
+<tr><td>Сбор и вывод</td><td>За 36 часов поступили деньги с 5 и более счетов. Далее одним переводом ушло 85–105% суммы.</td><td>88 / 94</td><td>24</td></tr>
+<tr><td>Дробление сумм</td><td>За 6 часов от трёх переводов в одной паре. Суммы ниже 50 000 или 100 000 ₸ не более чем на 2%.</td><td>87</td><td>16</td></tr>
+<tr><td>Ночная серия</td><td>С 00:00 до 05:00 один счёт отправил деньги минимум четырём получателям за 20 минут.</td><td>86</td><td>15</td></tr>
+<tr><td>Смена города</td><td>Две оплаты по карте подряд в разных городах за 45 минут. Вторая сумма минимум вдвое выше.</td><td>76 / 83</td><td>8</td></tr>
+<tr><td>Скачок суммы</td><td>Первый перевод адресату от 100 000 ₸. Сумма хотя бы в 8 раз выше медианы других переводов.</td><td>74 / 81</td><td>7</td></tr>
+  </tbody>
+</table>
+<p class="footnote" style="margin-top:9px">В ячейках с двумя оценками балл зависит от роли перевода в схеме или длины истории счёта.</p>
+<div class="grid2">
+<div><h3>Как оценивается счёт</h3><p>Исходящий перевод даёт весь балл, входящий — 65% с округлением. Берём максимум и добавляем по 4 за повторы высокого риска. Бонус до 12, итог до 100.</p></div>
+<div><h3>Как отсеивается шум</h3><p>Если у получателя от 12 отправителей и нет исходящих, скачок даёт 61 балл. Дневную серию выплат через веб считаем слабым сигналом в 28 баллов.</p></div>
+</div>
+<div class="note"><h3>Смена города за 18 минут 20 секунд</h3><p><code>T000178</code> — 5 220 ₸ в Актобе, <code>T000181</code> — 11 350 ₸ в Алматы. Проверяем обе операции. Город может обозначать место обработки платежа.</p></div>
+<footer><span>TRACE Lite &nbsp; · &nbsp; Учебный прототип &nbsp; · &nbsp; Все операции вымышлены</span><span>02 <i>/ 05</i></span></footer>
+</section>
+
+<section class="paper split">
+<header><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#265afd"/><g fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="m10 27 9-15 11 8-11 8"/><circle cx="10" cy="27" r="3" fill="#265afd"/><circle cx="19" cy="12" r="3" fill="#265afd"/><circle cx="30" cy="20" r="3" fill="#265afd"/></g><circle cx="19" cy="28" r="2.2" fill="white"/></svg>TRACE&nbsp;<i>Lite</i></span><span>traficca &nbsp; / &nbsp; Пример 01</span></header>
+<div class="eyebrow">Собственный признак · 25 ноября</div>
+<h1>Три пути к одному получателю</h1>
+<p class="lead">Правило ищет минимум трёх разных посредников. Каждый в течение двух часов с начала маршрута пересылает 85–105% своей части общему получателю. Суммы на входе и выходе всех ветвей тоже должны быть близки к исходной.</p>
+<div class="figure">
+  <div class="flowhead"><strong>Разделение и обратная сборка</strong><span>13:14:47 → 14:01:56</span></div>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 410" role="img" aria-label="Из ACC0217 через ACC0223 сумма делится на три ветви, которые сходятся на ACC0137. На стрелках указаны суммы переводов в тенге и номера операций.">
+<defs><marker id="end" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path class="head" d="M0 0 L7 3.5 L0 7 Z" fill="#4270d8"/></marker></defs>
+<rect x="268" y="6" width="114" height="34" rx="8"/>
+<text class="mono" x="325" y="28">ACC0217</text>
+<path d="M325 40 V96" marker-end="url(#end)"/>
+<text x="266" y="72">900 000 ₸</text><text class="label" x="381" y="72">T000803</text>
+<rect class="chief" x="268" y="99" width="114" height="34" rx="8"/>
+<text class="mono white" x="325" y="121">ACC0223</text>
+<g marker-end="url(#end)">
+<path d="M268 116 H71 Q57 116 57 130 V226"/>
+<path d="M325 133 V226"/>
+<path d="M382 116 H579 Q593 116 593 130 V226"/>
+</g>
+<text x="112" y="172">268 000 ₸</text><text class="label" x="112" y="191">T000804</text>
+<text x="380" y="172">295 000 ₸</text><text class="label" x="380" y="191">T000805</text>
+<text x="538" y="172">310 000 ₸</text><text class="label" x="538" y="191">T000806</text>
+<rect x="1" y="229" width="112" height="34" rx="8"/>
+<rect x="269" y="229" width="112" height="34" rx="8"/>
+<rect x="537" y="229" width="112" height="34" rx="8"/>
+<text class="mono" x="57" y="251">ACC0043</text><text class="mono" x="325" y="251">ACC0064</text><text class="mono" x="593" y="251">ACC0104</text>
+<g marker-end="url(#end)">
+<path d="M57 263 V367 Q57 381 71 381 H265"/>
+<path d="M325 263 V361"/>
+<path d="M593 263 V367 Q593 381 579 381 H385"/>
+</g>
+<text x="112" y="307">260 000 ₸</text><text class="label" x="112" y="326">T000809</text>
+<text x="380" y="307">286 200 ₸</text><text class="label" x="380" y="326">T000810</text>
+<text x="538" y="307">300 700 ₸</text><text class="label" x="538" y="326">T000808</text>
+<rect class="focus" x="268" y="364" width="114" height="34" rx="8"/>
+<text class="mono white" x="325" y="386">ACC0137</text>
+</svg>
+</div>
+<div class="stats" style="justify-content:space-around;margin:19px 0 24px">
+  <div><b>873 000 ₸</b><span>ушло по трём путям</span></div>
+  <div><b>846 900 ₸</b><span>сошлось на ACC0137</span></div>
+  <div><b class="blue">94,1%</b><span>от исходной суммы</span></div>
+</div>
+<div class="note"><h3>Почему операция <code>T000803</code> получила 99 баллов</h3>
+<p>После поступления на <code>ACC0223</code> три маршрута сошлись за 47 минут 9 секунд. Это может означать, что отправители согласовали действия. Стоит проверить, зачем понадобились посредники и что связывает их с <code>ACC0137</code>.</p></div>
+<footer><span>TRACE Lite &nbsp; · &nbsp; Учебный прототип &nbsp; · &nbsp; Все операции вымышлены</span><span>03 <i>/ 05</i></span></footer>
+</section>
+
+<section class="paper route">
+<header><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#265afd"/><g fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="m10 27 9-15 11 8-11 8"/><circle cx="10" cy="27" r="3" fill="#265afd"/><circle cx="19" cy="12" r="3" fill="#265afd"/><circle cx="30" cy="20" r="3" fill="#265afd"/></g><circle cx="19" cy="28" r="2.2" fill="white"/></svg>TRACE&nbsp;<i>Lite</i></span><span>traficca &nbsp; / &nbsp; Пример 02</span></header>
+<div class="eyebrow">Цепочка посредников · 18 ноября</div>
+<h1>Пять переводов за 83 минуты</h1>
+<p class="lead">Отправитель на каждом следующем шаге совпадает с предыдущим получателем. Четыре посредника переслали от 94 до 98% поступившей суммы. Самый длинный интервал между шагами — 28 минут 15 секунд.</p>
+<div class="chainblock"><div class="chainrow"><div><b>19:14:28</b><small>T000552</small></div><mark>1</mark><div><b>ACC0054 → ACC0141</b><small>Актобе · mobile</small></div><div><b class="money">683 000 ₸</b><small>Счёту 318 дней</small></div></div>
+<div class="chainrow"><div><b>19:30:33</b><small>T000554</small></div><mark>2</mark><div><b>ACC0141 → ACC0023</b><small>Актобе · mobile</small></div><div><b class="money">646 000 ₸</b><small>Счёту 10 дней</small></div></div>
+<div class="chainrow"><div><b>19:47:51</b><small>T000555</small></div><mark>3</mark><div><b>ACC0023 → ACC0150</b><small>Алматы · mobile</small></div><div><b class="money">628 600 ₸</b><small>Счёту 19 дней</small></div></div>
+<div class="chainrow"><div><b>20:09:21</b><small>T000556</small></div><mark>4</mark><div><b>ACC0150 → ACC0197</b><small>Шымкент · mobile</small></div><div><b class="money">603 400 ₸</b><small>Счёту 8 дней</small></div></div>
+<div class="chainrow"><div><b>20:37:36</b><small>T000558</small></div><mark>5</mark><div><b>ACC0197 → ACC0177</b><small>Караганда · atm</small></div><div><b class="money">570 300 ₸</b><small>Счёту 7 дней</small></div></div></div>
+<div class="grid2">
+  <div><h3>С чего начать проверку</h3><p>У счёта <code>ACC0141</code> 100 баллов. Из них 96 — за перевод <code>T000554</code>, ещё 4 — за повтор высокого риска. Стоит уточнить назначение обоих платежей.</p></div>
+  <div><h3>Что видно в конце пути</h3><p>Последний перевод на 570 300 ₸ прошёл через канал <code>atm</code>. По этому полю нельзя заключить, что деньги сняли наличными.</p></div>
+</div>
+<div class="note" style="margin-top:24px"><h3>Как воспроизвести расследование</h3>
+<p>В разделе «Операции» откройте T000552 и нажмите «Показать весь маршрут». Запустите повтор пяти шагов. Затем в разделе «Счета» найдите ACC0141, откройте «Связи счёта» и смените глубину с «1 шаг» на «2 шага».</p></div>
+<p class="footnote" style="margin-top:14px">В «Что, если?» сдвиньте T000803 на три часа. Балл снизится с 99 до 81. В конструкторе соберите свой маршрут. В «Кошельках» пример даёт три совпадения из четырёх по окну 60 минут и доле 95–100%. Это гипотеза, принадлежность кошелька неизвестна.</p>
+<footer><span>TRACE Lite &nbsp; · &nbsp; Учебный прототип &nbsp; · &nbsp; Все операции вымышлены</span><span>04 <i>/ 05</i></span></footer>
+</section>
+
+<section class="paper checklist">
+<header><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#265afd"/><g fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="m10 27 9-15 11 8-11 8"/><circle cx="10" cy="27" r="3" fill="#265afd"/><circle cx="19" cy="12" r="3" fill="#265afd"/><circle cx="30" cy="20" r="3" fill="#265afd"/></g><circle cx="19" cy="28" r="2.2" fill="white"/></svg>TRACE&nbsp;<i>Lite</i></span><span>traficca &nbsp; / &nbsp; Проверка</span></header>
+<div class="eyebrow">Воспроизводимость · Условия применения</div>
+<h1>Как проверить TRACE Lite</h1>
+<div class="rowtext"><i>01</i><div><h3>Запустите TRACE Lite</h3><p>Откройте <a href="https://trace-lite-traficca.vercel.app/?demo=jury" style="color:#2356e8">демо для жюри</a> или <code>index.html</code> из архива. Выберите платёж и нажмите «Начать с SMS». В режиме аналитика откройте ленту и сравните строки 809 и 810.</p></div></div>
+<div class="rowtext"><i>02</i><div><h3>Нажмите «Загрузить CSV»</h3><p>Выберите <code>data/transactions.csv</code>. В «Банке» сравните <code>T000803</code> и <code>T000633</code>. При одном коде +44 предупреждение получит только первый клиент.</p></div></div>
+<div class="rowtext"><i>03</i><div><h3>Сравните оценки</h3><p>На «Обзоре» скачайте results.csv и сравните с файлом в корне. В обоих файлах должны совпасть 1 000 пар <code>transaction_id</code> и <code>risk_score</code>. В Node.js 18+ для пересчёта выполните <code>node scripts/results.js</code>, для тестов — <code>node --test</code>.</p></div></div>
+<hr>
+<h2>Где возможны ошибки</h2>
+<div class="grid2">
+  <div><h3>Ложная тревога</h3><p>Сбор на общую покупку с оплатой продавцу может выглядеть как транзит. Крупным разовым переводом можно оплатить автомобиль. Нужна проверка контекста.</p></div>
+  <div><h3>Пропуск</h3><p>Длинные паузы между шагами, часть переводов в другом банке и короткая история счёта мешают связать события. На новых данных нужно заново проверить пороги.</p></div>
+</div>
+<div class="note"><h3>Решение принимает человек</h3><p>Баллы задают порядок проверки. Они не доказывают вину. «Банк» использует прошлые платежи и вымышленные профили. Код не повышает риск. Даты выдачи и замены SIM вводятся отдельно. Отправки в банк нет. По запросу Qwen2.5 работает с признаками в браузере. Первый запуск загружает около 540 МБ. Черновик может содержать ошибки.</p></div>
+<h2>Команда traficca</h2>
+<div class="grid2 team"><div><h3>Участники</h3><p>Али, Аслан и Ильхан</p></div>
+<div><h3>Общие роли</h3><p>Анализ данных, разработка правил риска, интерфейс и граф связей, тестирование, подготовка демонстрации.</p></div></div>
+<footer><span>TRACE Lite &nbsp; · &nbsp; Учебный прототип &nbsp; · &nbsp; Все операции вымышлены</span><span>05 <i>/ 05</i></span></footer>
+</section>
+</main>
+</body>
+</html>
