@@ -1,0 +1,13 @@
+{
+  "name": "trace-lite",
+  "version": "3.0.0",
+  "description": "Локальный анализ рисков и связей между вымышленными банковскими счетами",
+  "private": true,
+  "scripts": {
+    "results": "node scripts/results.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Анализ вымышленных транзакций, поиск рискованных цепочек и визуализация денежных потоков.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' data: blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'">
+<title>TRACE Lite · Обзор рисков</title>
+<link rel="icon" href="assets/trace.svg">
+<link href="src/ui.css" rel="stylesheet">
+<link href="src/network.css" rel="stylesheet">
+<link href="src/studio.css" rel="stylesheet">
+<link href="src/bank.css" rel="stylesheet">
+<link href="src/story.css" rel="stylesheet">
+<link href="src/modes.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header id="head"></header>
+<main class="wrap" id="main" tabindex="-1"><p>Загружаем демонстрационные данные…</p></main>
+<footer class="wrap" id="foot"></footer>
+<dialog id="story" aria-labelledby="st-title"></dialog>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div role="status" aria-live="polite" id="toast" hidden></div>
+<script src="data/demo.js"></script>
+<script src="data/examples.js"></script>
+<script src="src/quality.js"></script>
+<script src="src/icons.js"></script>
+<script src="src/csv.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/network.js"></script>
+<script src="src/local-ai.js"></script>
+<script src="data/kz.js"></script>
+<script src="src/analytics.js"></script>
+<script src="src/i18n.js"></script>
+<script src="src/dossier.js"></script>
+<script src="src/studio.js"></script>
+<script src="assets/phone.js"></script>
+<script src="src/bank-rules.js"></script>
+<script src="src/bank.js"></script>
+<script src="src/story.js"></script>
+<script src="src/scenario.js"></script>
+<script src="src/modes.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
